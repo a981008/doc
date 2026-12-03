@@ -38,7 +38,6 @@ features:
 ## 智能体研究
 
 - [我认为「智能体」终于有了一个广泛认可的定义](./research/agents/simonwillison-agents-2025.md) —— Simon Willison
-- [智能体就是在循环中使用工具的模型](./research/agents/simonwillison-tools-in-a-loop.md) —— Simon Willison 前作
 - [递归语言模型（Recursive Language Models）](./research/agents/recursive-language-models.md) —— arXiv 2512.24601
 - [上下文腐蚀：输入 token 增加如何影响 LLM 性能](./research/agents/context-rot.md) —— Chroma Research
 - [Grep 就是你所需的一切吗？](./research/agents/is-grep-all-you-need.md) —— Agent Harness 如何重塑 Agentic 搜索

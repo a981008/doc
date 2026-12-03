@@ -35,7 +35,6 @@ const SECTIONS = [
     collapsed: false,
     items: [
       { text: '智能体的定义', link: '/research/agents/simonwillison-agents-2025' },
-      { text: '在循环中使用工具', link: '/research/agents/simonwillison-tools-in-a-loop' },
       { text: '递归语言模型', link: '/research/agents/recursive-language-models' },
       { text: '上下文腐蚀', link: '/research/agents/context-rot' },
       { text: 'Grep 就是你所需的一切吗', link: '/research/agents/is-grep-all-you-need' },
