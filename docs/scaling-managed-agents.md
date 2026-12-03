@@ -42,9 +42,16 @@ Managed Agents 遵循同样的模式。我们把智能体的各个组件虚拟�
 
 **从运行框架故障中恢复。** 运行框架也变成了牛群。因为 session 日志位于运行框架之外，运行框架里没有任何东西需要在崩溃后存活。当某个运行框架挂掉，可以用 `wake(sessionId)` 启动一个新的，用 `getSession(id)` 取回事件日志，并从最后一个事件处恢复。在智能体循环中，运行框架通过 `emitEvent(id, event)` 向 session 写入，以保留一份持久的事件记录。
 
-![各组件的接口定义与满足该接口的实现方式](.images/scaling-managed-agents/fig2-recovery.png)
+| 组件 | 接口（伪代码） | 可由以下方式满足 |
+| --- | --- | --- |
+| **Session（会话）** | `getSession(session_id)`<br>`-> (Session, Event[])`<br><br>`getEvents(session_id)`<br>`-> PendingEvent[] // 尚未处理`<br><br>`emitEvent(id, event)` | 任意只追加日志：可从任意事件点按顺序消费，并接受幂等追加——Postgres、SQLite、内存数组等 |
+| **Orchestration（编排）** | `wake(session_id) -> void` | 任意调度器：可以用一个 ID 调用某个函数，并在失败时重试——cron 任务、队列消费者、while 循环等 |
+| **Harness（运行框架）** | `yield Effect<T>`<br>`-> EffectResult<T>` | 任意产出 effect 并把进度追加到 session 的循环 |
+| **Sandbox（沙箱）** | `provision({resources})`<br>`execute(name, input)`<br>`-> String` | 任意执行器：只需配置一次，之后可被当作工具反复调用——本地进程、远程容器等 |
+| **Resources（资源）** | `[{source_ref, mount_path}]` | 任意持久化存储：容器可以通过引用从中拉取——Filestore、GCS、Git 远程仓库、S3 |
+| **Tools（工具）** | `{name, description, input_schema}` | 任意可被描述为「名称 + 输入形状」的能力——MCP server、自定义工具等 |
 
-*图：各组件（Session、Orchestration、Harness、Sandbox、Resources、Tools）的接口定义，以及可以满足该接口的实现方式*
+*表：各组件（Session、Orchestration、Harness、Sandbox、Resources、Tools）的接口定义，以及可以满足该接口的实现方式*
 
 **安全边界。** 在耦合式设计中，Claude 生成的任何不可信代码，都和凭据跑在同一个容器里——所以一次提示注入只需要说服 Claude 去读取它自己的环境就够了。一旦攻击者拿到那些 token，他们就能开启全新的、不受限制的 session，并把工作委派给它们。缩小权限范围是一种显而易见的缓解手段，但这又编码了一个「Claude 拿受限 token 做不到什么」的假设——而 Claude 正变得越来越聪明。结构性的修复办法，是确保这些 token 从 Claude 生成代码所运行的沙箱中**根本无法触达**。
 
