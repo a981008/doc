@@ -34,7 +34,7 @@
 
 *图 1：MemoryOS 的整体架构，包括记忆存储（Store）、更新（Updating）、检索（Retrieval）和响应（Response）。*
 
-![图 1：MemoryOS 的整体架构，包括记忆存储（Store）、更新（Updating）、检索（Retrieval）和响应（Response）。](.images/memory-os-ai-agent/image_1.png)
+![图 1：MemoryOS 的整体架构，包括记忆存储（Store）、更新（Updating）、检索（Retrieval）和响应（Response）。](../../.images/memory-os-ai-agent/image_1.png)
 
 受 OS 中管理的启发，我们的 MemoryOS 通过将其记忆构建成逻辑段（对话主题）细分为页面来应用这些原理。它使用基于热度的优先级来保留相关内容，高效地丢弃或归档访问较少的信息，增强上下文管理和个性化。
 
@@ -439,7 +439,7 @@ GVD 和 LoCoMo 基准数据集的实验结果表明：
 
 *图 2：在 GVD 和 LoCoMo 基准数据集上的消融实验研究。*
 
-![图 2：在 GVD 和 LoCoMo 基准数据集上的消融实验研究。](.images/memory-os-ai-agent/image_2.png)
+![图 2：在 GVD 和 LoCoMo 基准数据集上的消融实验研究。](../../.images/memory-os-ai-agent/image_2.png)
 
 ### 4.4 超参数分析
 
@@ -447,7 +447,7 @@ GVD 和 LoCoMo 基准数据集的实验结果表明：
 
 *图 3：超参数 k（MTM 中检索到的页面数）对 LoCoMo 基准的影响。*
 
-![图 3：超参数 k（MTM 中检索到的页面数）对 LoCoMo 基准的影响。](.images/memory-os-ai-agent/image_3.png)
+![图 3：超参数 k（MTM 中检索到的页面数）对 LoCoMo 基准的影响。](../../.images/memory-os-ai-agent/image_3.png)
 
 ### 4.5 案例研究
 

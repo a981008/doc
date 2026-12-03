@@ -6,7 +6,7 @@
 
 > 原文：http://www.incompleteideas.net/IncIdeas/BitterLesson.html
 >
-> 延伸阅读：这篇文章常被引用来解释运行框架为何会「过期」。参见 [扩展 Managed Agents：把"大脑"与"双手"解耦](./scaling-managed-agents.md)、[长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md)、[长周期智能体的有效运行框架](./effective-harnesses-for-long-running-agents.md)。
+> 延伸阅读：这篇文章常被引用来解释运行框架为何会「过期」。参见 [扩展 Managed Agents：把"大脑"与"双手"解耦](../../anthropic/infra/scaling-managed-agents.md)、[长周期应用开发的 Harness 设计](../../anthropic/infra/harness-design-long-running-apps.md)、[长周期智能体的有效运行框架](../../anthropic/infra/effective-harnesses-for-long-running-agents.md)。
 
 ---
 

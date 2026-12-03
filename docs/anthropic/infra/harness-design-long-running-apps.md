@@ -6,7 +6,7 @@
 
 > 原文：https://www.anthropic.com/research/harness-design-long-running-apps
 >
-> 延伸阅读：本文是这个系列的后续之一，前作 [长周期智能体的有效运行框架](./effective-harnesses-for-long-running-agents.md) 介绍了 initializer / coding agent 的双智能体结构。相关：[构建高效智能体](./building-effective-agents.md) · [惨痛的教训](./the-bitter-lesson.md)
+> 延伸阅读：本文是这个系列的后续之一，前作 [长周期智能体的有效运行框架](effective-harnesses-for-long-running-agents.md) 介绍了 initializer / coding agent 的双智能体结构。相关：[构建高效智能体](../engineering/building-effective-agents.md) · [惨痛的教训](../../research/agents/the-bitter-lesson.md)
 
 ---
 
@@ -98,15 +98,15 @@
 
 但随着我点击使用，问题开始浮现。布局浪费空间，固定高度的面板让大部分视口空空如也。工作流程很僵硬。尝试填充关卡时，系统提示要先创建精灵和实体，但 UI 并没有引导我按这个顺序操作。更重要的是，游戏本身坏了。我的实体出现在屏幕上，但没有任何输入响应。深入代码后发现，实体定义和游戏运行时之间的连线断了，而界面上没有任何提示告诉我问题在哪。
 
-![单人 Harness 创建的应用：打开时的初始界面](.images/harness-design-long-running-apps/fig1-solo-openscreen.png)
+![单人 Harness 创建的应用：打开时的初始界面](../../.images/harness-design-long-running-apps/fig1-solo-openscreen.png)
 
 *图 1：单人 Harness 创建的应用：打开时的初始界面*
 
-![单人 Harness 创建的应用：精灵编辑器](.images/harness-design-long-running-apps/fig2-solo-spriteeditor.png)
+![单人 Harness 创建的应用：精灵编辑器](../../.images/harness-design-long-running-apps/fig2-solo-spriteeditor.png)
 
 *图 2：单人 Harness 创建的应用：精灵编辑器*
 
-![单人 Harness 创建的应用：游玩失败，实体没有响应输入](.images/harness-design-long-running-apps/fig3-solo-playfail.png)
+![单人 Harness 创建的应用：游玩失败，实体没有响应输入](../../.images/harness-design-long-running-apps/fig3-solo-playfail.png)
 
 *图 3：单人 Harness 创建的应用：游玩失败，实体没有响应输入*
 
@@ -118,25 +118,25 @@
 
 由于我要求规划者在需求中融入 AI 功能，这个应用还内置了 Claude 集成，让我可以通过提示生成游戏的不同部分。这显著加快了工作流。
 
-![完整 Harness 创建的应用：新建游戏初始界面](.images/harness-design-long-running-apps/fig4-harness-openscreen.png)
+![完整 Harness 创建的应用：新建游戏初始界面](../../.images/harness-design-long-running-apps/fig4-harness-openscreen.png)
 
 *图 4：完整 Harness 创建的应用：新建游戏初始界面*
 
-![完整 Harness 创建的应用：精灵编辑器更干净、更易用](.images/harness-design-long-running-apps/fig5-harness-spriteeditor.png)
+![完整 Harness 创建的应用：精灵编辑器更干净、更易用](../../.images/harness-design-long-running-apps/fig5-harness-spriteeditor.png)
 
 *图 5：完整 Harness 创建的应用：精灵编辑器更干净、更易用*
 
-![完整 Harness 创建的应用：使用内置 AI 功能生成关卡](.images/harness-design-long-running-apps/fig6-harness-ai-level-design.png)
+![完整 Harness 创建的应用：使用内置 AI 功能生成关卡](../../.images/harness-design-long-running-apps/fig6-harness-ai-level-design.png)
 
 *图 6：完整 Harness 创建的应用：使用内置 AI 功能生成关卡*
 
-![完整 Harness 创建的应用：AI 生成的关卡结果](.images/harness-design-long-running-apps/fig7-harness-ai-generated-level.png)
+![完整 Harness 创建的应用：AI 生成的关卡结果](../../.images/harness-design-long-running-apps/fig7-harness-ai-generated-level.png)
 
 *图 7：完整 Harness 创建的应用：AI 生成的关卡结果*
 
 最大的差异在游玩模式。我实际上能移动实体并玩游戏了。物理效果有些粗糙——角色跳到平台上后会与平台重叠，直觉上感觉不对——但核心功能是工作的，而单智能体运行没有做到这一点。移动了一会儿后，我也遇到了 AI 关卡构建的一些局限：有一堵高墙我跳不过去，被困住了。这说明运行框架还可以处理一些常识性改进和边界情况，进一步打磨应用。
 
-![完整 Harness 创建的应用：实际游玩的画面](.images/harness-design-long-running-apps/fig8-harness-play.png)
+![完整 Harness 创建的应用：实际游玩的画面](../../.images/harness-design-long-running-apps/fig8-harness-play.png)
 
 *图 8：完整 Harness 创建的应用：实际游玩的画面*
 
@@ -152,7 +152,7 @@
 
 ### 迭代运行框架
 
-第一组运行框架结果令人鼓舞，但它也显得笨重、缓慢且昂贵。合乎逻辑的下一步是寻找在不降低性能的前提下简化运行框架的方法。这部分是常识，部分源于一个更普遍的原则：**运行框架中的每个组件都编码了关于模型自己做不到什么的假设，而这些假设值得被压力测试——既因为它们可能是错的，也因为随着模型改进它们会很快过期**。我们的博客文章[《构建高效智能体》](./building-effective-agents.md)把这一基本思想概括为"寻找尽可能简单的方案，只在必要时才增加复杂度"，这是任何维护智能体运行框架的人都会反复遇到的模式。
+第一组运行框架结果令人鼓舞，但它也显得笨重、缓慢且昂贵。合乎逻辑的下一步是寻找在不降低性能的前提下简化运行框架的方法。这部分是常识，部分源于一个更普遍的原则：**运行框架中的每个组件都编码了关于模型自己做不到什么的假设，而这些假设值得被压力测试——既因为它们可能是错的，也因为随着模型改进它们会很快过期**。我们的博客文章[《构建高效智能体》](../engineering/building-effective-agents.md)把这一基本思想概括为"寻找尽可能简单的方案，只在必要时才增加复杂度"，这是任何维护智能体运行框架的人都会反复遇到的模式。
 
 在我第一次尝试简化时，我大刀阔斧地削减运行框架，还尝试了几个有创意的新点子，但没能复现原始版本的表现。这也让我很难判断运行框架设计中的哪些部分是真正承重的、以何种方式承重。基于这个经验，我转向更系统的方法：每次只移除一个组件，然后观察它对最终结果的影响。
 

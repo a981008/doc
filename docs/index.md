@@ -1,36 +1,74 @@
-# DHX Blog
+---
+layout: home
+title: DHX Blog
+hero:
+  name: DHX Blog
+  text: AI / Agent 技术译文集
+  tagline: 把值得读的英文原文翻译成中文，按主题归档
+  actions:
+    - theme: brand
+      text: 开始阅读
+      link: /anthropic/engineering/building-effective-agents
+    - theme: alt
+      text: 原文仓库
+      link: https://github.com/a981008/doc
+features:
+  - title: Anthropic 工程实践
+    details: 智能体构建方法、上下文工程、工具设计
+  - title: Agent 基础设施
+    details: Managed Agents、运行框架（Harness）、长周期任务
+  - title: 智能体研究
+    details: 智能体定义、递归语言模型、上下文腐蚀、检索与循环
+  - title: 记忆与上下文管理
+    details: MemGPT、Memory OS、记忆优化
+---
 
-本项目主要翻译 AI / Agent 相关技术文章，基于 VitePress 构建。
+## Anthropic 工程实践
 
-## 开始使用
+- [构建高效智能体（Building Effective Agents）](./anthropic/engineering/building-effective-agents.md) —— 工作流 vs 智能体、五种常见模式、框架选择与实施要点
+- [面向 AI 智能体的有效上下文工程](./anthropic/engineering/effective-context-engineering-for-ai-agents.md) —— 上下文工程与提示词工程的区别、系统提示的“高度”、长周期上下文策略
+- [用智能体写工具](./anthropic/engineering/writing-tools-for-agents.md) —— 为什么给智能体写工具不同于给人写 API，以及怎么迭代优化
 
-```bash
-npm install
-npm run dev      # 开发服务器
-npm run build    # 构建生产版本
-npm run preview  # 预览构建结果
-```
+## Agent 基础设施
+
+- [扩展 Managed Agents：把“大脑”与“双手”解耦](./anthropic/infra/scaling-managed-agents.md) —— Session / Orchestration / Harness / Sandbox 六组件接口
+- [长周期智能体的有效运行框架](./anthropic/infra/effective-harnesses-for-long-running-agents.md) —— 环境管理、进度记录、上下文交接
+- [长周期应用开发的 Harness 设计](./anthropic/infra/harness-design-long-running-apps.md) —— 为什么简单实现会失败，如何把主观质量变成可评分
+
+## 智能体研究
+
+- [我认为「智能体」终于有了一个广泛认可的定义](./research/agents/simonwillison-agents-2025.md) —— Simon Willison
+- [智能体就是在循环中使用工具的模型](./research/agents/simonwillison-tools-in-a-loop.md) —— Simon Willison 前作
+- [递归语言模型（Recursive Language Models）](./research/agents/recursive-language-models.md) —— arXiv 2512.24601
+- [上下文腐蚀：输入 token 增加如何影响 LLM 性能](./research/agents/context-rot.md) —— Chroma Research
+- [Grep 就是你所需的一切吗？](./research/agents/is-grep-all-you-need.md) —— Agent Harness 如何重塑 Agentic 搜索
+- [万物皆为 Ralph 循环](./research/agents/everything-is-a-ralph-loop.md) —— Geoffrey Huntley
+- [惨痛的教训（The Bitter Lesson）](./research/agents/the-bitter-lesson.md) —— Rich Sutton
+
+## 记忆与上下文管理
+
+- [AI Agent 记忆优化](./research/memory/ai-agent-memory-optimization.md) —— 对话记忆管理技术对比
+- [MemGPT：将 LLMs 当做操作系统](./research/memory/MemGPT-Towards_LLMs_as_Operating_Systems.md) —— arXiv 2310.08560
+- [Memory OS of AI Agent](./research/memory/memory-os-ai-agent.md) —— arXiv 2506.06326
 
 ## 目录结构
 
 ```
-.
-├── README.md
-├── package.json
-└── docs/
-    ├── index.md -> ../README.md
-    ├── ai-agent-memory-optimization.md
-    ├── everything-is-a-ralph-loop.md
-    ├── simonwillison-agents-2025.md
-    └── .vitepress/
-        └── config.js
+docs/
+├── index.md                    # 本索引页
+├── .images/<slug>/             # 各文章配图
+├── anthropic/
+│   ├── engineering/            # 智能体构建、上下文工程、工具设计
+│   └── infra/                  # Managed Agents、Harness、长周期任务
+└── research/
+    ├── agents/                 # 智能体定义、RLM、上下文腐蚀、检索、循环
+    └── memory/                 # MemGPT、Memory OS、记忆优化
 ```
 
-## 添加文章
+新增文章：在对应子目录下新建 `.md`，并在 `.vitepress/config.js` 的 `SECTIONS` 中加一行，即可出现在侧边栏。
 
-在 `docs/` 目录下添加 `.md` 文件即可自动：
-- 出现在侧边栏导航
-- 生成对应路由 `/{filename}`
+- 图片引用：`../../.images/<slug>/xxx.png`
+- 文章互链：相对路径，如 `../engineering/xxx.md`
 
 ## 部署
 

@@ -6,7 +6,7 @@
 
 > 原文：https://www.trychroma.com/research/context-rot
 >
-> 延伸阅读：[面向 AI 智能体的有效上下文工程](./effective-context-engineering-for-ai-agents.md) · [递归语言模型](./recursive-language-models.md) · [构建高效智能体](./building-effective-agents.md)
+> 延伸阅读：[面向 AI 智能体的有效上下文工程](../../anthropic/engineering/effective-context-engineering-for-ai-agents.md) · [递归语言模型](recursive-language-models.md) · [构建高效智能体](../../anthropic/engineering/building-effective-agents.md)
 
 ---
 
@@ -65,7 +65,7 @@
 
 该任务最初的实现使用词法匹配的「针—问」对。然而，实践中的长上下文使用往往需要对手头含糊任务做语义理解。
 
-![词法匹配的大海捞针设置](.images/context-rot/niah_lexical_2.png)
+![词法匹配的大海捞针设置](../../.images/context-rot/niah_lexical_2.png)
 
 *图：原始 NIAH 设置——针与问题存在词法匹配。*
 
@@ -83,7 +83,7 @@ NoLiMa 已证明，随着上下文长度增加，非词法匹配对模型构成�
 
 在本报告中，我们区分**干扰项**与**无关内容**：
 
-![干扰项与无关内容的对比](.images/context-rot/niah_distractor_irrelevance.png)
+![干扰项与无关内容的对比](../../.images/context-rot/niah_distractor_irrelevance.png)
 
 *图：干扰项在主题上与针相关但不回答问题；无关内容与针和问题都无关。*
 
@@ -196,7 +196,7 @@ NIAH 另一个未被充分探索的方面是草堆本身。它常被简单当作
 
 我们观察到一个清晰模式：针—问相似度越低，性能随输入长度退化越快。
 
-![针—问相似度实验结果（arXiv 草堆）](.images/context-rot/longmemeval_needle_question_sim_arxiv.png)
+![针—问相似度实验结果（arXiv 草堆）](../../.images/context-rot/longmemeval_needle_question_sim_arxiv.png)
 
 *图：不同 needle-question 相似度下，各模型随输入长度增加而变化的性能。*
 
@@ -235,21 +235,21 @@ NIAH 另一个未被充分探索的方面是草堆本身。它常被简单当作
 - **单个干扰项：** 针 + 一个干扰项（随机定位）
 - **多个干扰项：** 针 + 全部四个干扰项，在草堆中随机定位
 
-![干扰项设置对比](.images/context-rot/niah_distractors_var.png)
+![干扰项设置对比](../../.images/context-rot/niah_distractors_var.png)
 
 ### 结果
 
 即便只有一个干扰项，性能也低于基线（只有针）；加入四个干扰项会进一步加剧退化。
 
-![干扰项数量对性能的影响](.images/context-rot/niah_distractors_num.png)
+![干扰项数量对性能的影响](../../.images/context-rot/niah_distractors_num.png)
 
 我们还能看到，干扰项的影响并不均匀。例如，在我们的 arXiv 草堆 + PG 随笔针组合中，干扰项 3（红色）相比其他干扰项造成更大的性能下降。
 
-![单个干扰项的影响差异](.images/context-rot/niah_distractors_ind.png)
+![单个干扰项的影响差异](../../.images/context-rot/niah_distractors_ind.png)
 
 为进一步研究这种非均匀影响，我们分析了各模型在四干扰项条件下的失败尝试。对 arXiv 草堆 + PG 随笔针组合，我们看到干扰项 2 和 3 在各模型的幻觉回答中出现得最频繁。
 
-![各模型幻觉回答中的干扰项分布](.images/context-rot/niah_hallucinations.png)
+![各模型幻觉回答中的干扰项分布](../../.images/context-rot/niah_hallucinations.png)
 
 这些失败还揭示了模型在处理模糊性时的特定差异。**Claude 模型始终表现出最低的幻觉率。**具体而言，Claude Sonnet 4 和 Opus 4 特别保守，不确定时倾向于弃答，明确表示找不到答案。相反，**GPT 模型表现出最高的幻觉率**，在有干扰项时常生成自信但错误的回答。
 
@@ -271,13 +271,13 @@ NIAH 另一个未被充分探索的方面是草堆本身。它常被简单当作
 
 在每个草堆上，我们测试语义相似的针与不相关的针。例如，把 PG 随笔针和 arXiv 针都放进 Paul Graham 随笔草堆，以比较两种条件：
 
-![针—草堆相似度实验设置](.images/context-rot/niah_needle_haystack.png)
+![针—草堆相似度实验设置](../../.images/context-rot/niah_needle_haystack.png)
 
 ### 结果
 
 我们在两种草堆类型（Paul Graham 随笔、arXiv 论文）中测试 PG 随笔针和 arXiv 针。在 Paul Graham 随笔草堆中，arXiv 针的表现显著优于 PG 随笔针；换句话说，**当针在语义上不与草堆融合时，模型表现更好**。然而在 arXiv 草堆中，arXiv 针与 PG 随笔针之间只有很小的性能差异。
 
-![针—草堆相似度实验结果](.images/context-rot/niah_needle_haystack_2.png)
+![针—草堆相似度实验结果](../../.images/context-rot/niah_needle_haystack_2.png)
 
 仅用两个主题做测试，不足以得出「针—草堆相似度越高、模型在该任务上性能越差」的普适结论。但这确实凸显了长上下文处理的非均匀性：即便任务结构和针—问相似度保持不变，改变针与草堆之间的语义相似度也会影响结果。这指向长上下文基准中一个未被充分探索的领域，也是未来研究的有意义方向。
 
@@ -298,13 +298,13 @@ NIAH 另一个未被充分探索的方面是草堆本身。它常被简单当作
 - **原始（Original）：** 保留每个节选中观点的自然流动
 - **打乱（Shuffled）：** 在整个草堆中随机重排句子，保持相同总体主题但无逻辑连续性
 
-![草堆结构对比](.images/context-rot/niah_nh2.png)
+![草堆结构对比](../../.images/context-rot/niah_nh2.png)
 
 ### 结果
 
 在所有 18 个模型和所有针—草堆配置中，我们观察到一个一致模式：**模型在打乱草堆上的表现优于在逻辑结构化草堆上的表现。**
 
-![草堆结构对性能的影响](.images/context-rot/niah_structure_2.png)
+![草堆结构对性能的影响](../../.images/context-rot/niah_structure_2.png)
 
 这些结果可能对模型的内部处理有启示：输入的结构模式可能影响注意力机制的施加方式，尤其在输入长度增加时。虽然这超出本报告范围，但它指向了一个可解释性研究的潜在方向——注意力如何受输入结构影响。理解这些随输入长度增长而出现的结构影响，可能有助于解释这些长上下文失败模式。
 
@@ -327,7 +327,7 @@ NIAH 另一个未被充分探索的方面是草堆本身。它常被简单当作
 
 给定一段用户与助手之间的聊天历史，模型的任务是回答与该历史某部分相关的问题。
 
-![LongMemEval 任务示例](.images/context-rot/longmemeval_ex.png)
+![LongMemEval 任务示例](../../.images/context-rot/longmemeval_ex.png)
 
 我们使用 LongMemEval_s，筛选属于知识更新、时间推理和多会话类别的任务。随后人工清理数据集——有些问题过于含糊和/或无法回答——过滤掉 38 条提示，最终得到 306 条提示。这些提示平均约 113k token。
 
@@ -341,7 +341,7 @@ NIAH 另一个未被充分探索的方面是草堆本身。它常被简单当作
 
 在所有模型上，聚焦提示的性能都显著高于完整提示。
 
-![Claude 系列在聚焦与完整提示上的性能](.images/context-rot/longmemeval_claude.png)
+![Claude 系列在聚焦与完整提示上的性能](../../.images/context-rot/longmemeval_claude.png)
 
 Claude 模型在聚焦与完整提示性能之间的差距最为明显。这一差异主要由模糊性导致的弃答所驱动——模糊性使模型不确定，与其在 NIAH 中面对干扰项时的行为类似。这种行为在 Claude Opus 4 和 Sonnet 4 上最突出，它们在模糊性下似乎特别保守，导致在完整提示上的性能低于较老的 Claude 模型。
 
@@ -353,15 +353,15 @@ Claude 模型在聚焦与完整提示性能之间的差距最为明显。这一�
 
 聚焦提示上性能更强的趋势，在 GPT、Gemini 和 Qwen 模型家族中同样成立。对支持思考模式的模型，开启思考后，聚焦和完整提示上的性能都有显著提升。然而，即便最新模型具备完整推理能力，两种输入长度之间仍存在性能差距。
 
-![GPT 系列性能对比](.images/context-rot/longmemeval_gpt.png)
+![GPT 系列性能对比](../../.images/context-rot/longmemeval_gpt.png)
 
-![Gemini 系列性能对比](.images/context-rot/longmemeval_gemini.png)
+![Gemini 系列性能对比](../../.images/context-rot/longmemeval_gemini.png)
 
-![Qwen 系列性能对比](.images/context-rot/longmemeval_qwen.png)
+![Qwen 系列性能对比](../../.images/context-rot/longmemeval_qwen.png)
 
 我们还观察到特定问题类型上的模式。在非思考模式下，模型在知识更新类上表现最好，其次是多会话，再次是时间推理——聚焦和完整提示都是如此。但开启思考后，这一排序变为：知识更新、时间推理、多会话。
 
-![Claude 思考模式对比](.images/context-rot/longmemeval_claude_comparison.png)
+![Claude 思考模式对比](../../.images/context-rot/longmemeval_claude_comparison.png)
 
 ## 重复词
 
@@ -447,7 +447,7 @@ Claude 模型在聚焦与完整提示性能之间的差距最为明显。这一�
 
 我们还观察到模型不尝试任务的模式，这出现在所有模型家族中。
 
-![Claude 系列重复词任务性能](.images/context-rot/repeated_words_claude_line_plot.png)
+![Claude 系列重复词任务性能](../../.images/context-rot/repeated_words_claude_line_plot.png)
 
 我们观察到 Sonnet 3.5（红色）在其 8192 最大输出 token 数以内，优于更新的 Claude 模型。Opus 4（蓝色）虽然退化速率最慢，但也是该家族中唯一拒绝任务的模型（占尝试的 2.89%）。
 
@@ -466,22 +466,22 @@ Opus 4 也有直接拒绝尝试的情况，原因包括：
 
 我们还测量了位置准确率：唯一词是否出现在正确位置。当唯一词靠近序列开头时，准确率最高，尤其在输入长度增加时。
 
-![Claude 系列位置准确率](.images/context-rot/repeated_words_claude_position_accuracy.png)
+![Claude 系列位置准确率](../../.images/context-rot/repeated_words_claude_position_accuracy.png)
 
 此外，随着上下文长度增加，模型常会一直生成重复词直到触及输出 token 上限。我们通过计算输入与输出词数之差来量化：
 
 - **正数 = 模型生成不足**
 - **负数 = 模型生成过量**
 
-![Claude 系列词数差](.images/context-rot/repeated_words_claude_num_words.png)
+![Claude 系列词数差](../../.images/context-rot/repeated_words_claude_num_words.png)
 
 在 GPT 家族中，我们观察到 GPT-4.1 的拒绝率为 2.55%。这些拒绝通常从 2500 词左右开始，回答如「抱歉，我无法帮你做这件事」。
 
-![GPT 系列重复词任务性能](.images/context-rot/repeated_words_gpt_line_plot.png)
+![GPT 系列重复词任务性能](../../.images/context-rot/repeated_words_gpt_line_plot.png)
 
 我们还观察到 GPT-4 turbo 在 500 词左右有一个局部性能峰值。在 50 到 250 词之间，模型倾向于过度生成（把常见词重复到输出上限），但在 500 词时词数变得更准确。然而超过这一点后，它开始生成不足——表现为输入与输出词数之差为正。
 
-![GPT-4 Turbo 的局部峰值](.images/context-rot/repeated_words_gpt_4_turbo.png)
+![GPT-4 Turbo 的局部峰值](../../.images/context-rot/repeated_words_gpt_4_turbo.png)
 
 位置准确率也遵循类似趋势：GPT 模型在唯一词出现在输入靠前位置时，更可能把它放对。
 
@@ -505,7 +505,7 @@ GPT-4.1 nano 在「San Francisco」/「sf」对上有类似行为，偶尔输出
 
 GPT-4 Turbo 在该家族中输出变化最大，意味着它更倾向生成随机输出，且随机输出的种类更丰富。
 
-![Gemini 系列重复词任务性能](.images/context-rot/repeated_words_gemini_line_plot.png)
+![Gemini 系列重复词任务性能](../../.images/context-rot/repeated_words_gemini_line_plot.png)
 
 总体而言，我们看到各模型随上下文长度增加而性能退化。对 Gemini 2.5 Pro（蓝色），起点较低——在 50 词时，生成的词数少于应有数量。
 
@@ -517,7 +517,7 @@ GPT-4 Turbo 在该家族中输出变化最大，意味着它更倾向生成随�
 > 「orange」｜「run」（10,000 词）：
 > orange orange orange--g.-g/2021/01/20/orange-county-california-sheriff-deputies-wore...
 
-![Qwen 系列重复词任务性能](.images/context-rot/repeated_words_qwen_line_plot.png)
+![Qwen 系列重复词任务性能](../../.images/context-rot/repeated_words_qwen_line_plot.png)
 
 我们只在 Qwen3-8B 上观察到不尝试的情况，占任务的 4.21%。对该模型，我们从约 5000 词开始观察到随机输出：
 

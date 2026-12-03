@@ -6,7 +6,7 @@
 
 > 原文：https://www.anthropic.com/research/writing-tools-for-agents
 >
-> 延伸阅读：[面向 AI 智能体的有效上下文工程](./effective-context-engineering-for-ai-agents.md) · [构建高效智能体](./building-effective-agents.md) · [扩展 Managed Agents：把"大脑"与"双手"解耦](./scaling-managed-agents.md)
+> 延伸阅读：[面向 AI 智能体的有效上下文工程](effective-context-engineering-for-ai-agents.md) · [构建高效智能体](building-effective-agents.md) · [扩展 Managed Agents：把"大脑"与"双手"解耦](../infra/scaling-managed-agents.md)
 
 ---
 
@@ -34,7 +34,7 @@
 
 建立评测让你能系统性地衡量工具的性能；你也可以用 Claude Code 针对该评测自动优化工具。
 
-![用 Claude Code 构建评测并自动优化工具](.images/writing-tools-for-agents/fig1.png)
+![用 Claude Code 构建评测并自动优化工具](../../.images/writing-tools-for-agents/fig1.png)
 
 *图：建立评测让你能系统性地衡量工具性能，你也可以用 Claude Code 针对评测自动优化工具。*
 
@@ -71,7 +71,7 @@
 
 接下来，你需要通过运行评测来衡量 Claude 使用工具的效果。先生成大量扎根于真实用途的评测任务。我们建议与智能体协作，帮你们分析结果、确定如何改进工具。我们的 [工具评测 cookbook](https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation) 完整展示了这一流程。
 
-![内部 Slack 工具的留出测试集性能](.images/writing-tools-for-agents/fig2.png)
+![内部 Slack 工具的留出测试集性能](../../.images/writing-tools-for-agents/fig2.png)
 
 *图：我们内部 Slack 工具在留出测试集上的性能对比。*
 
@@ -105,7 +105,7 @@
 
 除总体准确率外，我们建议收集其他指标：单次工具调用与任务的总运行时间、工具调用总数、总 token 消耗，以及工具错误。跟踪工具调用有助于揭示智能体常走的工作流，并指出工具可以合并的机会。
 
-![内部 Asana 工具的留出测试集性能](.images/writing-tools-for-agents/fig3.png)
+![内部 Asana 工具的留出测试集性能](../../.images/writing-tools-for-agents/fig3.png)
 
 *图：我们内部 Asana 工具在留出测试集上的性能对比。*
 
@@ -179,11 +179,11 @@ enum ResponseFormat { DETAILED = "detailed", CONCISE = "concise" }
 
 详细工具响应示例（206 token）：
 
-![详细的工具响应示例](.images/writing-tools-for-agents/fig4.png)
+![详细的工具响应示例](../../.images/writing-tools-for-agents/fig4.png)
 
 简洁工具响应示例（72 token）：
 
-![简洁的工具响应示例](.images/writing-tools-for-agents/fig5.png)
+![简洁的工具响应示例](../../.images/writing-tools-for-agents/fig5.png)
 
 *图：Slack 的 thread 及其回复由唯一的 `thread_ts` 标识，获取 thread 回复时必须有它。`thread_ts` 与其他 ID（`channel_id`、`user_id`）可从「详细」工具响应中取得，以支持需要这些 ID 的后续工具调用。「简洁」响应只返回 thread 内容、不含 ID。此例中，「简洁」响应仅用了约 ⅓ 的 token。*
 
@@ -199,15 +199,15 @@ enum ResponseFormat { DETAILED = "detailed", CONCISE = "concise" }
 
 截断工具响应示例：
 
-![截断的工具响应示例](.images/writing-tools-for-agents/fig6.png)
+![截断的工具响应示例](../../.images/writing-tools-for-agents/fig6.png)
 
 无帮助的错误响应示例：
 
-![无帮助的错误响应示例](.images/writing-tools-for-agents/fig7.png)
+![无帮助的错误响应示例](../../.images/writing-tools-for-agents/fig7.png)
 
 有帮助的错误响应示例：
 
-![有帮助的错误响应示例](.images/writing-tools-for-agents/fig8.png)
+![有帮助的错误响应示例](../../.images/writing-tools-for-agents/fig8.png)
 
 *图：工具截断与错误响应可以引导智能体采取更省 token 的工具使用行为（如使用过滤或分页），或给出格式正确的工具输入示例。*
 

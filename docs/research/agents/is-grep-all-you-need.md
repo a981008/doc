@@ -456,7 +456,7 @@ harness 和工具。我们报告了实验 1 中评估的每个模型和 harness 
 标准 grep 和标准向量搜索上的结果。
 
 ![图 1：随噪声添加到检索池时，平均性能变化。
-两种方法都面临最小的退化，但 GREP 平均优于向量。](.images/is-grep-all-you-need/fig1.png)
+两种方法都面临最小的退化，但 GREP 平均优于向量。](../../.images/is-grep-all-you-need/fig1.png)
 
 #### 结果
 

@@ -6,12 +6,12 @@
 
 > 原文：https://www.anthropic.com/research/building-effective-agents
 >
-> 延伸阅读：[长周期智能体的有效运行框架](./effective-harnesses-for-long-running-agents.md) · [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md) · [惨痛的教训](./the-bitter-lesson.md)
+> 延伸阅读：[长周期智能体的有效运行框架](../infra/effective-harnesses-for-long-running-agents.md) · [长周期应用开发的 Harness 设计](../infra/harness-design-long-running-apps.md) · [惨痛的教训](../../research/agents/the-bitter-lesson.md)
 
 ---
 
 ::: tip 编者注
-本文所述的工具生态自 2024 年 12 月以来已发生较大变化。如需了解我们当前的做法，请参阅 [扩展 Managed Agents：把"大脑"与"双手"解耦](./scaling-managed-agents.md) 一文及 Managed Agents 相关文档。
+本文所述的工具生态自 2024 年 12 月以来已发生较大变化。如需了解我们当前的做法，请参阅 [扩展 Managed Agents：把"大脑"与"双手"解耦](../infra/scaling-managed-agents.md) 一文及 Managed Agents 相关文档。
 :::
 
 过去一年里，我们与数十个跨行业构建大语言模型（LLM）智能体的团队合作。我们发现一个稳定的规律：最成功的实现并没有使用复杂的框架或专用库，而是用简单、可组合的模式来构建。
@@ -56,7 +56,7 @@
 
 智能体系统的基本构件是一个经过增强的 LLM，增强手段包括检索、工具和记忆。我们当前的模型能够主动运用这些能力——自行生成搜索查询、选择合适的工具、判断应保留哪些信息。
 
-![增强型 LLM](.images/building-effective-agents/fig1-augmented-llm.png)
+![增强型 LLM](../../.images/building-effective-agents/fig1-augmented-llm.png)
 
 *图 1：增强型 LLM*
 
@@ -68,7 +68,7 @@
 
 提示链（Prompt chaining）将任务分解为一系列步骤，其中每次 LLM 调用都处理上一次调用的输出。你可以在任意中间步骤上添加程序化检查（见下图中的"闸门（gate）"），以确保流程仍在正轨上。
 
-![提示链工作流](.images/building-effective-agents/fig2-prompt-chaining.png)
+![提示链工作流](../../.images/building-effective-agents/fig2-prompt-chaining.png)
 
 *图 2：提示链工作流*
 
@@ -83,7 +83,7 @@
 
 路由（Routing）对输入进行分类，并将其导向专门化的后续任务。这一工作流实现了关注点分离，便于构建更专门化的提示词。若不采用此工作流，针对某一类输入做优化可能会损害其他输入上的表现。
 
-![路由工作流](.images/building-effective-agents/fig3-routing.png)
+![路由工作流](../../.images/building-effective-agents/fig3-routing.png)
 
 *图 3：路由工作流*
 
@@ -101,7 +101,7 @@ LLM 有时可以同时处理一个任务，并通过程序化方式聚合它们�
 - **分段（Sectioning）**：将任务拆分为可并行运行的独立子任务。
 - **投票（Voting）**：多次运行同一任务，以获得多样化的输出。
 
-![并行化工作流](.images/building-effective-agents/fig4-parallelization.png)
+![并行化工作流](../../.images/building-effective-agents/fig4-parallelization.png)
 
 *图 4：并行化工作流*
 
@@ -120,7 +120,7 @@ LLM 有时可以同时处理一个任务，并通过程序化方式聚合它们�
 
 在编排者-执行者（Orchestrator-workers）工作流中，一个中心 LLM 动态地分解任务，将其委派给执行者 LLM，并综合它们的结果。
 
-![编排者-执行者工作流](.images/building-effective-agents/fig5-orchestrator-workers.png)
+![编排者-执行者工作流](../../.images/building-effective-agents/fig5-orchestrator-workers.png)
 
 *图 5：编排者-执行者工作流*
 
@@ -135,7 +135,7 @@ LLM 有时可以同时处理一个任务，并通过程序化方式聚合它们�
 
 在评估者-优化者（Evaluator-optimizer）工作流中，一次 LLM 调用生成响应，另一次则提供评估与反馈，如此循环往复。
 
-![评估者-优化者工作流](.images/building-effective-agents/fig6-evaluator-optimizer.png)
+![评估者-优化者工作流](../../.images/building-effective-agents/fig6-evaluator-optimizer.png)
 
 *图 6：评估者-优化者工作流*
 
@@ -152,7 +152,7 @@ LLM 有时可以同时处理一个任务，并通过程序化方式聚合它们�
 
 智能体能够处理复杂的任务，但其实现往往相当直接。它们通常只是 LLM 在一个循环中、基于环境反馈使用工具。因此，清晰地、深思熟虑地设计工具集及其文档至关重要。我们在附录 2（"为你的工具做提示工程"）中详细阐述了工具开发的最佳实践。
 
-![自主智能体](.images/building-effective-agents/fig7-autonomous-agent.png)
+![自主智能体](../../.images/building-effective-agents/fig7-autonomous-agent.png)
 
 *图 7：自主智能体*
 
@@ -167,7 +167,7 @@ LLM 有时可以同时处理一个任务，并通过程序化方式聚合它们�
 - 一个编码智能体，用于解决 SWE-bench 任务——这些任务需要根据任务描述对多个文件进行编辑；
 - 我们的"computer use（计算机使用）"参考实现，其中 Claude 使用计算机来完成任务。
 
-![编码智能体的高层流程](.images/building-effective-agents/fig8-coding-agent.png)
+![编码智能体的高层流程](../../.images/building-effective-agents/fig8-coding-agent.png)
 
 *图 8：编码智能体的高层流程*
 

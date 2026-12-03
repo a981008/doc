@@ -6,7 +6,7 @@
 
 > 原文：https://simonwillison.net/2025/May/22/tools-in-a-loop/
 >
-> 延伸阅读：[我认为「智能体」终于有了一个广泛认可的定义](./simonwillison-agents-2025.md) · [构建高效智能体](./building-effective-agents.md) · [面向 AI 智能体的有效上下文工程](./effective-context-engineering-for-ai-agents.md)
+> 延伸阅读：[我认为「智能体」终于有了一个广泛认可的定义](simonwillison-agents-2025.md) · [构建高效智能体](../../anthropic/engineering/building-effective-agents.md) · [面向 AI 智能体的有效上下文工程](../../anthropic/engineering/effective-context-engineering-for-ai-agents.md)
 
 ---
 

@@ -6,7 +6,7 @@
 
 > 原文：https://simonwillison.net/2025/Sep/18/agents/
 >
-> 延伸阅读：[构建高效智能体](./building-effective-agents.md) · [面向 AI 智能体的有效上下文工程](./effective-context-engineering-for-ai-agents.md) · [用智能体写工具](./writing-tools-for-agents.md)
+> 延伸阅读：[构建高效智能体](../../anthropic/engineering/building-effective-agents.md) · [面向 AI 智能体的有效上下文工程](../../anthropic/engineering/effective-context-engineering-for-ai-agents.md) · [用智能体写工具](../../anthropic/engineering/writing-tools-for-agents.md)
 
 ---
 
@@ -40,7 +40,7 @@
 
 LLM 智能体*在循环中运行工具以达成一个目标*。让我们拆解一下。
 
-「循环中的工具」这个定义已经流行了一段时间——尤其是 Anthropic [已经选定了这一个](./simonwillison-tools-in-a-loop.md)。这一模式已经被固化进许多 LLM API，表现为工具或函数调用——LLM 被赋予请求执行某些动作的能力，这些工具的结果会被回传给模型，让它继续推理并解决给定问题。
+「循环中的工具」这个定义已经流行了一段时间——尤其是 Anthropic [已经选定了这一个](simonwillison-tools-in-a-loop.md)。这一模式已经被固化进许多 LLM API，表现为工具或函数调用——LLM 被赋予请求执行某些动作的能力，这些工具的结果会被回传给模型，让它继续推理并解决给定问题。
 
 「以达成一个目标」说明这些不是无限循环——存在一个停止条件。
 
@@ -68,7 +68,7 @@ LLM 智能体*在循环中运行工具以达成一个目标*。让我们拆解�
 
 这张[传奇般的 1979 年 IBM 培训幻灯片](https://simonwillison.net/2025/Feb/3/a-computer-can-never-be-held-accountable/)把我们需要知道的都说清楚了：
 
-![计算机永远不能被追责](.images/simonwillison-agents-2025/fig1-accountability.jpg)
+![计算机永远不能被追责](../../.images/simonwillison-agents-2025/fig1-accountability.jpg)
 
 *图：1979 年 IBM 培训幻灯片——「计算机永远不能被追究责任。因此，计算机永远不能承担管理工作。」*
 
@@ -90,7 +90,7 @@ Josh Bickett 在 2023 年 11 月[发了这条推文](https://twitter.com/josh_bi
 
 > What is an AI agent?（什么是 AI 智能体？）
 
-![关于智能体定义的梗图](.images/simonwillison-agents-2025/fig2-agent-meme.jpg)
+![关于智能体定义的梗图](../../.images/simonwillison-agents-2025/fig2-agent-meme.jpg)
 
 *图：一张正态分布曲线梗图，横轴从「我不知道 AI agent 是什么，也不想知道」到「我知道 AI agent 是什么，并且我当初就知道」。我想我已经从左端一路爬到了右端。*
 

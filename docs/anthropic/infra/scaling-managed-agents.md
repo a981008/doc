@@ -6,15 +6,15 @@
 
 > 原文：https://www.anthropic.com/research/managed-agents
 >
-> 延伸阅读：[构建高效智能体](./building-effective-agents.md)
+> 延伸阅读：[构建高效智能体](../engineering/building-effective-agents.md)
 
 ---
 
 > 想开始使用 Claude Managed Agents，请参阅我们的[文档](https://platform.claude.com/docs/en/managed-agents/overview)。
 
-工程博客上有一个持续讨论的主题：如何[构建高效的智能体](./building-effective-agents.md)、如何为[长时间运行的工作](./harness-design-long-running-apps.md)设计[运行框架（harness）](./effective-harnesses-for-long-running-agents.md)。贯穿这些工作的一个共同点是：**运行框架把「Claude 自己做不到什么」的假设写进了代码**。但这些假设需要被频繁质疑，因为随着模型进步，它们会[过期失效](./the-bitter-lesson.md)。
+工程博客上有一个持续讨论的主题：如何[构建高效的智能体](../engineering/building-effective-agents.md)、如何为[长时间运行的工作](harness-design-long-running-apps.md)设计[运行框架（harness）](effective-harnesses-for-long-running-agents.md)。贯穿这些工作的一个共同点是：**运行框架把「Claude 自己做不到什么」的假设写进了代码**。但这些假设需要被频繁质疑，因为随着模型进步，它们会[过期失效](../../research/agents/the-bitter-lesson.md)。
 
-仅举一例：在此前的工作中，[我们发现](./harness-design-long-running-apps.md) Claude Sonnet 4.5 在感知到上下文上限临近时会过早收尾任务——这种行为有时被称为「上下文焦虑（context anxiety）」。我们通过在运行框架中加入上下文重置（context reset）解决了这个问题。但当我们把同一套运行框架用在 Claude Opus 4.5 上时，发现这个行为已经消失了。那些重置变成了纯粹的累赘。
+仅举一例：在此前的工作中，[我们发现](harness-design-long-running-apps.md) Claude Sonnet 4.5 在感知到上下文上限临近时会过早收尾任务——这种行为有时被称为「上下文焦虑（context anxiety）」。我们通过在运行框架中加入上下文重置（context reset）解决了这个问题。但当我们把同一套运行框架用在 Claude Opus 4.5 上时，发现这个行为已经消失了。那些重置变成了纯粹的累赘。
 
 我们预计运行框架会持续演进。因此我们构建了 **Managed Agents**：这是 Claude 平台上的一个托管服务，通过一小组旨在比任何具体实现都更长寿的接口（包括我们自己今天在用的实现），替你运行长周期智能体。
 
@@ -22,7 +22,7 @@
 
 Managed Agents 遵循同样的模式。我们把智能体的各个组件虚拟化了：**session**（会话，即所发生一切只追加的日志）、**harness**（运行框架，即调用 Claude 并将 Claude 的工具调用路由到相关基础设施的循环）、**sandbox**（沙箱，即 Claude 可以运行代码、编辑文件的执行环境）。这样一来，每一部分的实现都可以被替换而不打扰其他部分。我们对这些接口的**形态**有明确主张，但对它们背后跑什么并不作规定。
 
-![Managed Agents 架构：harness 居中，与 session、sandbox、tools、orchestration 通过稳定接口相连](.images/scaling-managed-agents/fig1-decoupling.png)
+![Managed Agents 架构：harness 居中，与 session、sandbox、tools、orchestration 通过稳定接口相连](../../.images/scaling-managed-agents/fig1-decoupling.png)
 
 ## 不要养宠物
 
@@ -59,11 +59,11 @@ Managed Agents 遵循同样的模式。我们把智能体的各个组件虚拟�
 
 ## session 不是 Claude 的上下文窗口
 
-长周期任务常常超出 Claude 上下文窗口的长度，而应对这一点的标准做法，都涉及关于「保留什么」的不可逆决策。我们在此前关于[上下文工程](./effective-context-engineering-for-ai-agents.md)的工作中探讨过这些技术。例如，压缩（compaction）让 Claude 保存其上下文窗口的摘要，记忆工具（memory tool）让 Claude 把上下文写入文件，从而实现跨会话的学习。这可以与上下文裁剪（context trimming）配合使用，后者有选择地移除 token，比如旧的工具结果或思考块。
+长周期任务常常超出 Claude 上下文窗口的长度，而应对这一点的标准做法，都涉及关于「保留什么」的不可逆决策。我们在此前关于[上下文工程](../engineering/effective-context-engineering-for-ai-agents.md)的工作中探讨过这些技术。例如，压缩（compaction）让 Claude 保存其上下文窗口的摘要，记忆工具（memory tool）让 Claude 把上下文写入文件，从而实现跨会话的学习。这可以与上下文裁剪（context trimming）配合使用，后者有选择地移除 token，比如旧的工具结果或思考块。
 
-但「有选择地保留或丢弃上下文」这类不可逆决策可能导致失败。我们很难知道未来的轮次会需要哪些 token。如果消息被压缩步骤改写过，运行框架会把被压缩的消息从 Claude 的上下文窗口中移除，而这些消息只有在被存储下来的情况下才能恢复。此前的工作[已探索过](./recursive-language-models.md)应对办法：把上下文作为一个**位于上下文窗口之外**的对象来存储。例如，上下文可以是 REPL 中的一个对象，LLM 通过编写代码对它进行过滤或切片，以程序化方式访问它。
+但「有选择地保留或丢弃上下文」这类不可逆决策可能导致失败。我们很难知道未来的轮次会需要哪些 token。如果消息被压缩步骤改写过，运行框架会把被压缩的消息从 Claude 的上下文窗口中移除，而这些消息只有在被存储下来的情况下才能恢复。此前的工作[已探索过](../../research/agents/recursive-language-models.md)应对办法：把上下文作为一个**位于上下文窗口之外**的对象来存储。例如，上下文可以是 REPL 中的一个对象，LLM 通过编写代码对它进行过滤或切片，以程序化方式访问它。
 
-![session 与 harness 之间的 Events / getEvents 接口](.images/scaling-managed-agents/fig3-session-context.png)
+![session 与 harness 之间的 Events / getEvents 接口](../../.images/scaling-managed-agents/fig3-session-context.png)
 
 *图：大脑通过 `getEvents` 按需读取 session 中的事件，session 成为位于上下文窗口之外的上下文对象*
 
@@ -83,7 +83,7 @@ Managed Agents 遵循同样的模式。我们把智能体的各个组件虚拟�
 
 把大脑与双手解耦后，每双手都成为一个工具，`execute(name, input) → string`：一个名字和输入进去，一个字符串返回。这个接口支持任何自定义工具、任何 MCP 服务器，以及我们自己的工具。运行框架并不知道沙箱是一个容器、一部手机，还是一个宝可梦模拟器。而且因为没有任何一双手与任何大脑耦合，大脑之间还可以互相传递双手。
 
-![多个无状态的 harness 与多个 sandbox 通过工具调用相连](.images/scaling-managed-agents/fig4-many-brains.png)
+![多个无状态的 harness 与多个 sandbox 通过工具调用相连](../../.images/scaling-managed-agents/fig4-many-brains.png)
 
 ## 结语
 

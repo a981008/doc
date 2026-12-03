@@ -6,7 +6,7 @@
 
 > 原文：https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
 >
-> 延伸阅读：本文是这个系列的前作，后续扩展见 [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md)。相关：[构建高效智能体](./building-effective-agents.md) · [惨痛的教训](./the-bitter-lesson.md)
+> 延伸阅读：本文是这个系列的前作，后续扩展见 [长周期应用开发的 Harness 设计](harness-design-long-running-apps.md)。相关：[构建高效智能体](../engineering/building-effective-agents.md) · [惨痛的教训](../../research/agents/the-bitter-lesson.md)
 
 ---
 
@@ -74,7 +74,7 @@ Claude 的失败呈现出两种模式。首先，智能体倾向于一次性做�
 
 在构建 Web 应用的场景中，一旦明确提示 Claude 使用浏览器自动化工具、像真实用户一样做测试，它在端到端验证功能方面就表现得很好。
 
-![Claude 通过 Puppeteer MCP 服务器为 claude.ai 克隆版做测试时截取的屏幕截图](.images/effective-harnesses/puppeteer-testing.gif)
+![Claude 通过 Puppeteer MCP 服务器为 claude.ai 克隆版做测试时截取的屏幕截图](../../.images/effective-harnesses/puppeteer-testing.gif)
 
 为 Claude 提供这类测试工具显著提升了表现，因为智能体能够识别并修复仅从代码本身看不出来的 bug。
 

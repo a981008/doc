@@ -6,7 +6,7 @@
 
 **原文：** https://arxiv.org/abs/2512.24601 · https://arxiv.org/pdf/2512.24601
 
-> 延伸阅读：[面向 AI 智能体的有效上下文工程](./effective-context-engineering-for-ai-agents.md) · [扩展 Managed Agents：把"大脑"与"双手"解耦](./scaling-managed-agents.md) · [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md)
+> 延伸阅读：[面向 AI 智能体的有效上下文工程](../../anthropic/engineering/effective-context-engineering-for-ai-agents.md) · [扩展 Managed Agents：把"大脑"与"双手"解耦](../../anthropic/infra/scaling-managed-agents.md) · [长周期应用开发的 Harness 设计](../../anthropic/infra/harness-design-long-running-apps.md)
 
 ---
 
@@ -22,7 +22,7 @@
 
 ## 1 引言
 
-前沿推理模型的上下文窗口有限，即便在其窗口内，也往往表现出[**上下文腐蚀（context rot）**](./context-rot.md)（Hong et al., 2025）——图 1 展示了这一现象：提示越长，质量急剧下降。尽管我们预期上下文长度会随训练、架构和基础设施的改进而稳步增长，但我们关心的是：是否有可能把通用 LLM 的上下文规模扩大几个数量级？随着 LLM 开始被广泛用于长周期任务——这类任务中它们常常要常规性地处理数千万乃至上亿 token——这个问题正变得愈发紧迫。
+前沿推理模型的上下文窗口有限，即便在其窗口内，也往往表现出[**上下文腐蚀（context rot）**](context-rot.md)（Hong et al., 2025）——图 1 展示了这一现象：提示越长，质量急剧下降。尽管我们预期上下文长度会随训练、架构和基础设施的改进而稳步增长，但我们关心的是：是否有可能把通用 LLM 的上下文规模扩大几个数量级？随着 LLM 开始被广泛用于长周期任务——这类任务中它们常常要常规性地处理数千万乃至上亿 token——这个问题正变得愈发紧迫。
 
 我们通过扩展推理时算力的视角来研究这个问题。我们的灵感来自推理模型这种推理策略：它已成为访问 LLM 的基础接口，不仅带来经验性收益，相比原版 Transformer 还获得了额外的理论表达能力（Merrill and Sabharwal, 2024）。尽管大多数处理长上下文的推理时方法是任务特定的（Wu et al., 2021; Chang et al., 2024），最流行的通用方法是上下文压缩或精简（Khattab et al., 2021; Smith, 2025; OpenAI, 2025a; Wu et al., 2025）：当用户请求或智能体轨迹的上下文超过长度阈值时，就反复对其做摘要。遗憾的是，对于那些需要在整个提示中进行密集访问的任务，压缩的表达力远远不够。它预设提示早期出现的某些细节可以安全地被遗忘，以便为新内容腾出空间。
 
@@ -38,7 +38,7 @@
 
 最后，在小规模上，我们后训练了第一个原生递归语言模型，证明 RLM 只需少量额外训练就能快速改进。一个小型开源模型（Qwen3-8B; Yang et al. 2025）即便在 RLM 脚手架中也难以解决长上下文任务；而我们简单的通用训练配方，仅用来自无关领域的 1,000 个样本，就让它在四项评测任务上的性能中位提升了 28.3%。
 
-![图 1：GPT-5 与 RLM 在三类递增复杂度的长上下文任务上的对比](.images/recursive-language-models/scaling-plot.png)
+![图 1：GPT-5 与 RLM 在三类递增复杂度的长上下文任务上的对比](../../.images/recursive-language-models/scaling-plot.png)
 
 *图 1：GPT-5 与使用 GPT-5 的对应 RLM（递归深度=1）在三类复杂度递增的长上下文任务上的对比：S-NIAH（常量复杂度）、OOLONG（线性复杂度）、OOLONG-Pairs（二次复杂度）。RLM 的退化显著更缓。*
 
@@ -70,7 +70,7 @@ RLM 做出了三个简单的设计选择，而这些选择在现有许多脚手�
 >
 > **算法 2（反例，概述）** 采用标准（糟糕）设计选择的替代脚手架：把 $P$ 直接放进 LLM 历史；通过 Finish 动作直接生成输出；子 LLM 作为独立动作而非可编程调用。其输出受窗口限制，无法进行符号递归。
 
-![图 2：RLM 把提示当作环境的一部分](.images/recursive-language-models/Fig2.png)
+![图 2：RLM 把提示当作环境的一部分](../../.images/recursive-language-models/Fig2.png)
 
 *图 2：递归语言模型把提示当作环境的一部分。它把输入提示作为变量加载进 REPL 环境 $\mathcal{E}$，并向语言模型提供关于该字符串的可编程接口。随后模型可以选择递归地调用自身的副本，以理解并回答提示的各个部分。*
 
@@ -145,7 +145,7 @@ RLM 做出了三个简单的设计选择，而这些选择在现有许多脚手�
 
 *注：括号内为平均 API 成本（输入 / 输出），星号 * 表示部分输入超出模型上下文窗口，可能无法完整处理。原表中成本以灰色标注均值 ± 标准差，此处按提取到的数值列出。*
 
-![图 9：RLM 与各基线的逐任务对比](.images/recursive-language-models/table_1_comparison.png)
+![图 9：RLM 与各基线的逐任务对比](../../.images/recursive-language-models/table_1_comparison.png)
 
 *图 9：对 GPT-5 与 Qwen3-Coder-480B-A35B-Instruct，绘制 RLM（深度=1）与使用相同模型的其他基线的对比。*
 
@@ -177,7 +177,7 @@ RLM 做出了三个简单的设计选择，而这些选择在现有许多脚手�
 
 **观察 6：在一个领域训练 RLM 能提升通用下游 RLM 性能与效率，训练还表现出长度泛化。** RLM 轨迹中的某些行为在不同领域是共通的，如探测输入、在较短上下文上递归子调用。在图 3(a) 中，我们发现 RLM-Qwen3-8B——一个在小规模、无关任务集（LongBenchPro; Chen et al. 2026）上用 RLM(Qwen3-Coder-480B-A35B) 轨迹微调的 Qwen3-8B——在所有任务上作为 RLM 都大幅超过基础 Qwen3-8B。此外，它的推理成本低得多，速度快 3 倍以上（见附录 A 图 6），因为作为 RLM 它决策更好、犯错更少。我们还发现训练 RLM 具有长度泛化性：在图 3(b) 中，我们在 MRCRv2（Vodrahalli et al., 2024）上把 Qwen3-4B-Instruct-0527 训练成 RLM（深度=1）——这是一个合成长上下文任务，模型必须计数并复现语料库中某段文本的若干实例。仅通过在较小划分上做带可验证奖励的强化学习（RLVR），我们发现 RLM(Qwen3-4B-Instruct-0527) 能泛化到更长、更难的划分。
 
-![图 3：训练 RLM 的性能提升与长度泛化](.images/recursive-language-models/training-plot-gem.png)
+![图 3：训练 RLM 的性能提升与长度泛化](../../.images/recursive-language-models/training-plot-gem.png)
 
 *图 3：(a) 在一个小型无关任务集上，对 Qwen3-8B 做拒绝微调（rejection fine-tuning），用蒸馏来的 RLM(Qwen3-Coder-480B-A35B) 轨迹训练，能提升表 1 各基准上的性能。(b) 在较小上下文上训练 RLM(Qwen3-4B-Instruct-0527)，可泛化到更长上下文。*
 
@@ -189,11 +189,11 @@ RLM 表现出有趣的上下文和问题分解行为。我们讨论大小 LLM �
 
 **首次分解与 RLM 轨迹中的错误。** RLM 把基本无界长度的推理链推迟给子 LM 调用。分解方式的选择会极大影响任务性能，尤其对信息密集问题。在图 4(a) 中，我们在 OOLONG 上消融了 RLM 行为对其系统提示中上下文分解示例的敏感度。我们发现，上下文中的 RLM 轨迹示例能大幅改善整体性能和 RLM 的首次分解尝试——即便示例与实际任务无关。此外，虽然 RLM 经常能从最初错误的分解模式中恢复，但我们发现首次分解尝试对整体性能很重要。在图 4(b) 中，我们绘制了表 1 中有多少 RLM（深度=1）轨迹包含语法错误。我们发现，即便在正确的轨迹中，`RLM(Qwen3-Coder)` 的语法错误也明显多于 `RLM(GPT-5)`。这些错误解释了为何 `RLM(Qwen3-Coder)` 的更高递归深度平均表现更差：Qwen3-Coder-480B-A35B 常犯语法错误导致输出失败，而有子 RLM 调用会把这个问题传播到子调用中。我们在附录 F.1 中对错误的 RLM 行为做了额外分析。
 
-![图 4：分解示例与语法错误分析](.images/recursive-language-models/errors-2.png)
+![图 4：分解示例与语法错误分析](../../.images/recursive-language-models/errors-2.png)
 
 *图 4：(a) 在 OOLONG 上，改变系统提示中提供的上下文示例，报告 RLM(GPT-5) 的性能。(b) 统计 RLM（深度=1）轨迹中的语法错误。*
 
-![图 8：RLM 轨迹中的常见模式](.images/recursive-language-models/Frame_7.png)
+![图 8：RLM 轨迹中的常见模式](../../.images/recursive-language-models/Frame_7.png)
 
 *图 8：RLM 在解题时轨迹中的常见模式。例如，我们经常观察到 RLM 通过过滤代码与上下文交互，以及递归子调用。*
 
@@ -225,7 +225,7 @@ RLM 表现出有趣的上下文和问题分解行为。我们讨论大小 LLM �
 
 接着我们做了一步筛选，移除超出 Qwen3-8B 上下文限制的轮次（我们近似为 10 万字符），并额外加了一步编程式修正，修复 RLM 使用中的小模板错误（如输出最终答案、调用 REPL 等）。详细说，我们注意到 Qwen3-Coder-480B-A35B 生成的轨迹在遵循 RLM 指令上有明显错误，损害了蒸馏后的 RLM-Qwen3-8B 的性能。例如它常把 `FINAL(answer)` 与 `FINAL(variable in REPL)` 混用。我们增加了一个额外的编程式修复步骤，查找常见模板错误并打补丁，最终 RLM-Qwen3-8B 的性能好得多。总计 16% 的轮次错误使用了 FINAL 答案，13% 的轮次错误地把 REPL 中的变量（即 FINAL_VAR）当作最终答案调用。图 5 展示了训练轨迹筛选前后的统计。
 
-![图 5：训练轨迹筛选统计](.images/recursive-language-models/dataset_stats.png)
+![图 5：训练轨迹筛选统计](../../.images/recursive-language-models/dataset_stats.png)
 
 *图 5：为训练 RLM-Qwen3-8B 收集并筛选的 LongBenchPro RLM 轨迹统计；左图为筛选前，右图为筛选后。*
 
@@ -233,7 +233,7 @@ RLM 表现出有趣的上下文和问题分解行为。我们讨论大小 LLM �
 
 图 6 给出了训练带来的运行时间加速对比。
 
-![图 6：后训练 RLM-Qwen3-8B 的效率提升](.images/recursive-language-models/post-train-time.png)
+![图 6：后训练 RLM-Qwen3-8B 的效率提升](../../.images/recursive-language-models/post-train-time.png)
 
 *图 6：后训练得到的 RLM-Qwen3-8B 在 RLM 轨迹中比基础模型高效得多，除性能提升外还有速度优势。*
 
@@ -310,7 +310,7 @@ OOLONG-Pairs 由 20 个合成生成的任务组成，基于 OOLONG（Bertsch et 
 
 **RLM 推理成本合理伸缩。** RLM 在该设置下的推理成本呈对数线性伸缩，与其他常见策略（如 ReAct + BM25）相比有合理上界。若假设 GPT-5 有无限上下文窗口而外推其总体 token 成本，我们会发现使用 RLM(GPT-5) 的推理成本更低。
 
-![图 7：BrowseComp-Plus 上随文档数增加的性能与成本](.images/recursive-language-models/browsecomp-plus.png)
+![图 7：BrowseComp-Plus 上随文档数增加的性能与成本](../../.images/recursive-language-models/browsecomp-plus.png)
 
 *图 7：在 BrowseComp-Plus 的 20 个随机查询上，用 GPT-5 的各方法的性能与每个答案的 API 成本随文档数量增加的变化。*
 
@@ -386,7 +386,7 @@ OOLONG-Pairs 由 20 个合成生成的任务组成，基于 OOLONG（Bertsch et 
 
 我们还探索子调用行为在 rollout 之间如何不同。在图 10 中，我们发现子调用行为范围很广，不仅模型之间差异大，甚至正确与错误的 rollout 之间也是如此。例如 GPT-5 在 BrowseComp-Plus 上使用的子调用显著多于其他任何模型。然而在 OOLONG 上，Qwen3-Coder 在正确 rollout 中使用大量子调用（平均约 500 次），显著多于 GPT-5。此外，Qwen3-8B 尤其在错误轨迹上倾向于使用更多子调用。
 
-![图 10：子调用次数分析](.images/recursive-language-models/sub-call-rollouts.png)
+![图 10：子调用次数分析](../../.images/recursive-language-models/sub-call-rollouts.png)
 
 *图 10：对表 1 中每个任务，绘制 RLM（深度=1）轨迹中平均子调用次数，按答对/答错分组。*
 
@@ -394,31 +394,31 @@ OOLONG-Pairs 由 20 个合成生成的任务组成，基于 OOLONG（Bertsch et 
 
 我们用更细粒度的图补充 RLM 的成本与运行时间分析，聚焦深度=0（即无子调用）和深度=1 的 RLM。在图 14、15 中，我们给出 GPT-5 和 Qwen3-Coder 在各任务上各方法的成本直方图。我们总体观察到 RLM 在两种模型上都呈现长尾、高方差的轨迹。图 11 绘制了 RLM（深度=1）与基线在四分位点上的成本。
 
-![图 11：成本四分位点](.images/recursive-language-models/cost_quartiles_dual_depth_with_baselines.png)
+![图 11：成本四分位点](../../.images/recursive-language-models/cost_quartiles_dual_depth_with_baselines.png)
 
 *图 11：§3.2 所述 RLM 与基线的成本，按总 API 成本的第 25、50、75、95 百分位绘制。我们观察到相当甚至更低的成本。*
 
-![图 14：GPT-5 各方法成本分布](.images/recursive-language-models/cost_distributions_gpt-5.png)
+![图 14：GPT-5 各方法成本分布](../../.images/recursive-language-models/cost_distributions_gpt-5.png)
 
 *图 14：GPT-5 在 OOLONG、OOLONG-Pairs、CodeQA 和 BrowseComp+（1K）上各方法的 API 成本直方图。*
 
-![图 15：Qwen3-Coder 各方法成本分布](.images/recursive-language-models/cost_distributions_qwen3-coder-480b-a35b-instruct.png)
+![图 15：Qwen3-Coder 各方法成本分布](../../.images/recursive-language-models/cost_distributions_qwen3-coder-480b-a35b-instruct.png)
 
 *图 15：Qwen3-Coder-480B 在 OOLONG、OOLONG-Pairs、CodeQA 和 BrowseComp+（1K）上各方法的 API 成本直方图。*
 
 我们还在下面给出各方法的对数缩放运行时间图（图 12、13）。尾端（如第 95 百分位）显示出极长的运行时间，主要是因为顺序的子 LM 调用占了大部分运行时间。但我们观察到这些情况并不频繁，可以用超时逻辑提前停止。如第 5 节所述，这些方法的运行时间可通过 LM 调用的异步化，以及额外提示以抑制过长的子 LM 调用或代码，来显著改善。
 
-![图 12：GPT-5 各方法运行时间四分位点](.images/recursive-language-models/runtime_quartiles_gpt-5.png)
+![图 12：GPT-5 各方法运行时间四分位点](../../.images/recursive-language-models/runtime_quartiles_gpt-5.png)
 
 *图 12：GPT-5 在 OOLONG、OOLONG-Pairs、CodeQA 和 BrowseComp+（1K）上所有方法的运行时间四分位点。*
 
-![图 13：Qwen3-Coder 各方法运行时间四分位点](.images/recursive-language-models/runtime_quartiles_qwen3-coder-480b-a35b-instruct.png)
+![图 13：Qwen3-Coder 各方法运行时间四分位点](../../.images/recursive-language-models/runtime_quartiles_qwen3-coder-480b-a35b-instruct.png)
 
 *图 13：Qwen3-Coder-480B-A35B-Instruct 在 OOLONG、OOLONG-Pairs、CodeQA 和 BrowseComp+（1K）上所有方法的运行时间四分位点。*
 
 对图 1 中的伸缩图，我们还给出每个任务的平均 API 成本。
 
-![图 16：图 1 中各运行的 API 成本](.images/recursive-language-models/scaling_cost.png)
+![图 16：图 1 中各运行的 API 成本](../../.images/recursive-language-models/scaling_cost.png)
 
 *图 16：图 1 中各运行的 API 成本（美元）。*
 

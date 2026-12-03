@@ -6,7 +6,7 @@
 
 > 原文：https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 >
-> 延伸阅读：[构建高效智能体](./building-effective-agents.md) · [扩展 Managed Agents：把"大脑"与"双手"解耦](./scaling-managed-agents.md) · [长周期智能体的有效运行框架](./effective-harnesses-for-long-running-agents.md) · [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md) · [递归语言模型](./recursive-language-models.md)
+> 延伸阅读：[构建高效智能体](building-effective-agents.md) · [扩展 Managed Agents：把"大脑"与"双手"解耦](../infra/scaling-managed-agents.md) · [长周期智能体的有效运行框架](../infra/effective-harnesses-for-long-running-agents.md) · [长周期应用开发的 Harness 设计](../infra/harness-design-long-running-apps.md) · [递归语言模型](../../research/agents/recursive-language-models.md)
 
 ---
 
@@ -52,13 +52,13 @@
 
 与撰写提示这个离散任务相比，上下文工程是迭代式的，策划阶段发生在我们每次决定向模型传递什么的时候。
 
-![提示工程 vs. 上下文工程](.images/effective-context-engineering-for-ai-agents/fig1-prompt-vs-context.png)
+![提示工程 vs. 上下文工程](../../.images/effective-context-engineering-for-ai-agents/fig1-prompt-vs-context.png)
 
 *图 1：左——面向单轮查询的提示工程，上下文窗口中只有系统提示与用户消息；右——面向智能体的上下文工程，需要从「可能给模型的上下文」（文档、工具、记忆文件、完整指令、领域知识、消息历史）中做策划，只把高信号的部分放进上下文窗口，并在工具调用后持续回收与更新。*
 
 ## 为什么上下文工程对构建强大的智能体很重要
 
-尽管 LLM 速度很快、能处理越来越大的数据量，但我们观察到，LLM 和人类一样，在某个临界点会失去焦点或陷入困惑。针对「大海捞针」式基准测试的研究揭示了[上下文腐蚀（context rot）](./context-rot.md)的概念：随着上下文窗口中 token 数量增加，模型从该上下文中准确回忆信息的能力下降。
+尽管 LLM 速度很快、能处理越来越大的数据量，但我们观察到，LLM 和人类一样，在某个临界点会失去焦点或陷入困惑。针对「大海捞针」式基准测试的研究揭示了[上下文腐蚀（context rot）](../../research/agents/context-rot.md)的概念：随着上下文窗口中 token 数量增加，模型从该上下文中准确回忆信息的能力下降。
 
 虽然有些模型的退化比其他模型更平缓，但这一特性在所有模型中都会出现。因此，上下文必须被视为一种有限资源，其边际收益递减。和人类一样（人类的[工作记忆容量有限](https://journals.sagepub.com/doi/abs/10.1177/0963721409359277)），LLM 在解析大量上下文时也会消耗一种「注意力预算」。每引入一个新 token，都会不同程度地消耗这份预算，因此更需要仔细策划提供给 LLM 的 token。
 
@@ -76,7 +76,7 @@
 
 **系统提示词**应当极其清晰，使用简单直接的语言，以对智能体而言*恰到好处的高度*呈现想法。恰到好处的高度是两个常见失败模式之间的「金发姑娘区间（Goldilocks zone）」。一个极端是，工程师在提示词中硬编码复杂脆弱的逻辑，以诱导出精确的智能体行为；这种做法会造成脆弱性，并随时间推高维护复杂度。另一个极端是，工程师给出含糊的高层指导，没能给 LLM 提供关于期望输出的具体信号，或者错误地假定存在共享上下文。最佳高度取得平衡：足够具体，能有效引导行为；又足够灵活，能向模型提供强有力的启发式规则。
 
-![校准系统提示](.images/effective-context-engineering-for-ai-agents/fig2-system-prompt-altitude.png)
+![校准系统提示](../../.images/effective-context-engineering-for-ai-agents/fig2-system-prompt-altitude.png)
 
 *图 2：系统提示的校准——一端是「过于具体」（脆弱的 if-else 硬编码逻辑），中间是「恰到好处」，另一端是「过于含糊」（错误假定共享上下文的宽泛指导）。中间的示例给出了角色、可用工具、响应框架与指南，既有结构又留有余地。*
 
@@ -86,7 +86,7 @@
 
 **工具（tool）**让智能体能够与环境交互，并在工作中引入新的额外上下文。由于工具定义了智能体与其信息/行动空间之间的契约，因此工具必须提升效率——既体现在返回信息时节省 token，也体现在促成智能体的高效行为上。
 
-在[为 AI 智能体编写工具——用 AI 智能体来写](./writing-tools-for-agents.md)一文中，我们讨论了如何构建 LLM 易于理解、功能重叠最少的工具。和设计良好的代码库中的函数类似，工具应当自包含、对错误稳健，且用途极其明确。输入参数同样应当具有描述性、无歧义，并发挥模型的固有优势。
+在[为 AI 智能体编写工具——用 AI 智能体来写](writing-tools-for-agents.md)一文中，我们讨论了如何构建 LLM 易于理解、功能重叠最少的工具。和设计良好的代码库中的函数类似，工具应当自包含、对错误稳健，且用途极其明确。输入参数同样应当具有描述性、无歧义，并发挥模型的固有优势。
 
 我们看到的最常见失败模式之一，是工具集过于臃肿：覆盖面太广，或导致在「该用哪个工具」上出现模糊的决策点。如果人类工程师都无法确定地说出某种情况下该用哪个工具，就不能指望 AI 智能体做得更好。正如后面要讨论的，为智能体策划一个最小可行的工具集，还能让长期交互中的维护和上下文裁剪更可靠。
 
@@ -96,7 +96,7 @@
 
 ## 上下文检索与智能体式搜索
 
-在[构建高效 AI 智能体](./building-effective-agents.md)一文中，我们强调了基于 LLM 的工作流与智能体之间的区别。自那篇文章写就以来，我们逐渐倾向于一个[简单的定义](./simonwillison-agents-2025.md)：智能体就是在循环中自主使用工具的 LLM。
+在[构建高效 AI 智能体](building-effective-agents.md)一文中，我们强调了基于 LLM 的工作流与智能体之间的区别。自那篇文章写就以来，我们逐渐倾向于一个[简单的定义](../../research/agents/simonwillison-agents-2025.md)：智能体就是在循环中自主使用工具的 LLM。
 
 在与客户合作的过程中，我们看到整个领域正在收敛到这个简单范式。随着底层模型能力增强，智能体的自主程度可以随之提升：更聪明的模型让智能体能够独立探索细微的问题空间，并从错误中恢复。
 
@@ -166,4 +166,4 @@
 
 ---
 
-*译注：本文是 Anthropic 智能体系列中承上启下的一篇——它把《构建高效智能体》里「简单、可组合的模式」进一步落到「注意力 / token 预算」这一更细的粒度上，也是《扩展 Managed Agents》《长周期应用开发的 Harness 设计》等文章中「session 位于上下文窗口之外」这一设计的理论依据。文中引用的[递归语言模型](./recursive-language-models.md)论文，则给出了「把整个提示当作外部对象、用代码递归处理」的具体实现。*
+*译注：本文是 Anthropic 智能体系列中承上启下的一篇——它把《构建高效智能体》里「简单、可组合的模式」进一步落到「注意力 / token 预算」这一更细的粒度上，也是《扩展 Managed Agents》《长周期应用开发的 Harness 设计》等文章中「session 位于上下文窗口之外」这一设计的理论依据。文中引用的[递归语言模型](../../research/agents/recursive-language-models.md)论文，则给出了「把整个提示当作外部对象、用代码递归处理」的具体实现。*
