@@ -59,9 +59,9 @@ Managed Agents 遵循同样的模式。我们把智能体的各个组件虚拟�
 
 ## session 不是 Claude 的上下文窗口
 
-长周期任务常常超出 Claude 上下文窗口的长度，而应对这一点的标准做法，都涉及关于「保留什么」的不可逆决策。我们在此前关于[上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)的工作中探讨过这些技术。例如，压缩（compaction）让 Claude 保存其上下文窗口的摘要，记忆工具（memory tool）让 Claude 把上下文写入文件，从而实现跨会话的学习。这可以与上下文裁剪（context trimming）配合使用，后者有选择地移除 token，比如旧的工具结果或思考块。
+长周期任务常常超出 Claude 上下文窗口的长度，而应对这一点的标准做法，都涉及关于「保留什么」的不可逆决策。我们在此前关于[上下文工程](./effective-context-engineering-for-ai-agents.md)的工作中探讨过这些技术。例如，压缩（compaction）让 Claude 保存其上下文窗口的摘要，记忆工具（memory tool）让 Claude 把上下文写入文件，从而实现跨会话的学习。这可以与上下文裁剪（context trimming）配合使用，后者有选择地移除 token，比如旧的工具结果或思考块。
 
-但「有选择地保留或丢弃上下文」这类不可逆决策可能导致失败。我们很难知道未来的轮次会需要哪些 token。如果消息被压缩步骤改写过，运行框架会把被压缩的消息从 Claude 的上下文窗口中移除，而这些消息只有在被存储下来的情况下才能恢复。此前的工作[已探索过](https://arxiv.org/pdf/2512.24601)应对办法：把上下文作为一个**位于上下文窗口之外**的对象来存储。例如，上下文可以是 REPL 中的一个对象，LLM 通过编写代码对它进行过滤或切片，以程序化方式访问它。
+但「有选择地保留或丢弃上下文」这类不可逆决策可能导致失败。我们很难知道未来的轮次会需要哪些 token。如果消息被压缩步骤改写过，运行框架会把被压缩的消息从 Claude 的上下文窗口中移除，而这些消息只有在被存储下来的情况下才能恢复。此前的工作[已探索过](./recursive-language-models.md)应对办法：把上下文作为一个**位于上下文窗口之外**的对象来存储。例如，上下文可以是 REPL 中的一个对象，LLM 通过编写代码对它进行过滤或切片，以程序化方式访问它。
 
 ![session 与 harness 之间的 Events / getEvents 接口](.images/scaling-managed-agents/fig3-session-context.png)
 
