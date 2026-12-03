@@ -5,6 +5,8 @@
 **发布日期：** 2024 年 12 月 19 日
 
 > 原文：https://www.anthropic.com/research/building-effective-agents
+>
+> 延伸阅读：[长周期智能体的有效运行框架](./effective-harnesses-for-long-running-agents.md) · [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md) · [惨痛的教训](./the-bitter-lesson.md)
 
 ---
 

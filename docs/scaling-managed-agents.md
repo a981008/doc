@@ -12,9 +12,9 @@
 
 > 想开始使用 Claude Managed Agents，请参阅我们的[文档](https://platform.claude.com/docs/en/managed-agents/overview)。
 
-工程博客上有一个持续讨论的主题：如何[构建高效的智能体](https://www.anthropic.com/engineering/building-effective-agents)、如何为[长时间运行的工作](https://www.anthropic.com/engineering/harness-design-long-running-apps)设计[运行框架（harness）](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)。贯穿这些工作的一个共同点是：**运行框架把「Claude 自己做不到什么」的假设写进了代码**。但这些假设需要被频繁质疑，因为随着模型进步，它们会[过期失效](http://www.incompleteideas.net/IncIdeas/BitterLesson.html)。
+工程博客上有一个持续讨论的主题：如何[构建高效的智能体](./building-effective-agents.md)、如何为[长时间运行的工作](./harness-design-long-running-apps.md)设计[运行框架（harness）](./effective-harnesses-for-long-running-agents.md)。贯穿这些工作的一个共同点是：**运行框架把「Claude 自己做不到什么」的假设写进了代码**。但这些假设需要被频繁质疑，因为随着模型进步，它们会[过期失效](./the-bitter-lesson.md)。
 
-仅举一例：在此前的工作中，[我们发现](https://www.anthropic.com/engineering/harness-design-long-running-apps) Claude Sonnet 4.5 在感知到上下文上限临近时会过早收尾任务——这种行为有时被称为「上下文焦虑（context anxiety）」。我们通过在运行框架中加入上下文重置（context reset）解决了这个问题。但当我们把同一套运行框架用在 Claude Opus 4.5 上时，发现这个行为已经消失了。那些重置变成了纯粹的累赘。
+仅举一例：在此前的工作中，[我们发现](./harness-design-long-running-apps.md) Claude Sonnet 4.5 在感知到上下文上限临近时会过早收尾任务——这种行为有时被称为「上下文焦虑（context anxiety）」。我们通过在运行框架中加入上下文重置（context reset）解决了这个问题。但当我们把同一套运行框架用在 Claude Opus 4.5 上时，发现这个行为已经消失了。那些重置变成了纯粹的累赘。
 
 我们预计运行框架会持续演进。因此我们构建了 **Managed Agents**：这是 Claude 平台上的一个托管服务，通过一小组旨在比任何具体实现都更长寿的接口（包括我们自己今天在用的实现），替你运行长周期智能体。
 

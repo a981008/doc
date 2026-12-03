@@ -6,7 +6,7 @@
 
 > 原文：https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
 >
-> 延伸阅读：本文是这个系列的前作，后续扩展见 [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md)。
+> 延伸阅读：本文是这个系列的前作，后续扩展见 [长周期应用开发的 Harness 设计](./harness-design-long-running-apps.md)。相关：[构建高效智能体](./building-effective-agents.md) · [惨痛的教训](./the-bitter-lesson.md)
 
 ---
 
