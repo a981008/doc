@@ -45,6 +45,10 @@ const SECTIONS = [
       { text: 'Grep 就是你所需的一切吗', link: '/research/agents/is-grep-all-you-need' },
       { text: '万物皆为 Ralph 循环', link: '/research/agents/everything-is-a-ralph-loop' },
       { text: '惨痛的教训', link: '/research/agents/the-bitter-lesson' },
+      {
+        text: '你的野心，才是智能体的瓶颈',
+        link: '/research/agents/your-ambition-is-your-agents-bottleneck',
+      },
     ],
   },
   {
