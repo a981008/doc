@@ -53,6 +53,10 @@ const SECTIONS = [
         text: '如何更有野心：给带模型的人',
         link: '/research/agents/how-to-be-more-ambitious',
       },
+      {
+        text: '把智能体用到“危险地好用”',
+        link: '/research/agents/dangerously-good-with-ai-agents',
+      },
     ],
   },
   {
