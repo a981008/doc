@@ -14,7 +14,7 @@ hero:
       link: https://github.com/a981008/doc
 features:
   - title: Anthropic 工程实践
-    details: 智能体构建方法、上下文工程、工具设计
+    details: 智能体构建方法、上下文工程、工具设计、记忆系统
   - title: Agent 基础设施
     details: Managed Agents、运行框架（Harness）、长周期任务
   - title: 智能体研究
@@ -29,6 +29,7 @@ features:
 - [面向 AI 智能体的有效上下文工程](./anthropic/engineering/effective-context-engineering-for-ai-agents.md) —— 上下文工程与提示词工程的区别、系统提示的“高度”、长周期上下文策略
 - [用智能体写工具](./anthropic/engineering/writing-tools-for-agents.md) —— 为什么给智能体写工具不同于给人写 API，以及怎么迭代优化
 - [长周期智能体的上下文编辑与记忆](./anthropic/engineering/memory-and-context-editing-cookbook.md) —— Claude Cookbook：记忆工具 + 上下文编辑，跨会话学习与长会话管理
+- [智能体记忆的组成](./anthropic/engineering/components-of-agent-memory.md) —— 记忆笔记、表示、注入上下文四层结构，以及“做梦”如何修正与扩展记忆
 
 ## Agent 基础设施
 

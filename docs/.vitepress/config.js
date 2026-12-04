@@ -17,6 +17,7 @@ const SECTIONS = [
         text: '上下文编辑与记忆 Cookbook',
         link: '/anthropic/engineering/memory-and-context-editing-cookbook',
       },
+      { text: '智能体记忆的组成', link: '/anthropic/engineering/components-of-agent-memory' },
     ],
   },
   {
