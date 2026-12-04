@@ -28,6 +28,7 @@ features:
 - [构建高效智能体（Building Effective Agents）](./anthropic/engineering/building-effective-agents.md) —— 工作流 vs 智能体、五种常见模式、框架选择与实施要点
 - [面向 AI 智能体的有效上下文工程](./anthropic/engineering/effective-context-engineering-for-ai-agents.md) —— 上下文工程与提示词工程的区别、系统提示的“高度”、长周期上下文策略
 - [用智能体写工具](./anthropic/engineering/writing-tools-for-agents.md) —— 为什么给智能体写工具不同于给人写 API，以及怎么迭代优化
+- [长周期智能体的上下文编辑与记忆](./anthropic/engineering/memory-and-context-editing-cookbook.md) —— Claude Cookbook：记忆工具 + 上下文编辑，跨会话学习与长会话管理
 
 ## Agent 基础设施
 

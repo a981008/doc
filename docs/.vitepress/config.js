@@ -13,6 +13,10 @@ const SECTIONS = [
         link: '/anthropic/engineering/effective-context-engineering-for-ai-agents',
       },
       { text: '用智能体写工具', link: '/anthropic/engineering/writing-tools-for-agents' },
+      {
+        text: '上下文编辑与记忆 Cookbook',
+        link: '/anthropic/engineering/memory-and-context-editing-cookbook',
+      },
     ],
   },
   {
