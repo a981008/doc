@@ -40,6 +40,7 @@ features:
 ## 智能体研究
 
 - [我认为「智能体」终于有了一个广泛认可的定义](./research/agents/simonwillison-agents-2025.md) —— Simon Willison
+- [LLM 驱动的自主智能体](./research/agents/llm-powered-autonomous-agents.md) —— Lilian Weng 的经典综述：规划、记忆、工具使用三大组件，以及 MIPS、ReAct、Reflexion 与早期智能体实践
 - [递归语言模型（Recursive Language Models）](./research/agents/recursive-language-models.md) —— arXiv 2512.24601
 - [上下文腐蚀：输入 token 增加如何影响 LLM 性能](./research/agents/context-rot.md) —— Chroma Research
 - [Grep 就是你所需的一切吗？](./research/agents/is-grep-all-you-need.md) —— Agent Harness 如何重塑 Agentic 搜索
