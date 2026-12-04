@@ -46,6 +46,7 @@ features:
 - [万物皆为 Ralph 循环](./research/agents/everything-is-a-ralph-loop.md) —— Geoffrey Huntley
 - [惨痛的教训（The Bitter Lesson）](./research/agents/the-bitter-lesson.md) —— Rich Sutton
 - [你的野心，才是智能体的瓶颈](./research/agents/your-ambition-is-your-agents-bottleneck.md) —— Addy Osmani：为什么 10x 目标反而更容易，以及验证、决策、砍掉这三道关口
+- [如何更有野心：给“带模型的人”的一份教程](./research/agents/how-to-be-more-ambitious.md) —— Felix Rieseberg：高度、深度、广度三种野心，以及自我效能
 
 ## 记忆与上下文管理
 

@@ -49,6 +49,10 @@ const SECTIONS = [
         text: '你的野心，才是智能体的瓶颈',
         link: '/research/agents/your-ambition-is-your-agents-bottleneck',
       },
+      {
+        text: '如何更有野心：给带模型的人',
+        link: '/research/agents/how-to-be-more-ambitious',
+      },
     ],
   },
   {
